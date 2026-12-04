@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Portal Admin</title>
+<style>
+body {
+  margin: 0;
+  padding: 30px;
+  background: #101014;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+h1 { margin-bottom: 8px; }
+.subtitle { color: #aaa; }
+.stats {
+  display: flex;
+  gap: 15px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+.stat {
+  background: #202027;
+  padding: 22px;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 140px;
+}
+.stat strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #202027;
+}
+th, td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #38383f;
+}
+th { color: #aaa; }
+button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 15px 8px 15px 0;
+}
+.clear { background: #d74747; color: white; }
+.refresh { background: #1685ee; color: white; }
+.status { color: #57d98a; }
+.warning {
+  margin: 20px 0;
+  padding: 15px;
+  background: #292929;
+  border-left: 4px solid #e5a33b;
+  color: #ddd;
+}
+</style>
+</head>
+<body>
+
+<h1>GAME PORTAL — ADMIN</h1>
+<p class="subtitle">Educational demonstration activity dashboard</p>
+
+<div class="warning">
+  This dashboard displays demonstration activity stored
+  in this browser only. It does not collect actual passwords.
+</div>
+
+<div class="stats">
+  <div class="stat">
+    Total attempts
+    <strong id="total">0</strong>
+  </div>
+  <div class="stat">
+    Demo accepted
+    <strong id="accepted">0</strong>
+  </div>
+</div>
+
+<button class="refresh" onclick="loadData()">Refresh</button>
+<button class="clear" onclick="clearData()">Clear records</button>
+
+<table>
+<thead>
+<tr>
+<th>Username</th>
+<th>Password field used</th>
+<th>Result</th>
+<th>Date and time</th>
+</tr>
+</thead>
+<tbody id="records"></tbody>
+</table>
+
+<script>
+function loadData() {
+  const data = JSON.parse(
+    localStorage.getItem("demoAttempts") || "[]"
+  );
+
+  document.getElementById("total").textContent = data.length;
+
+  document.getElementById("accepted").textContent =
+    data.filter(x => x.result === "DEMO ACCEPTED").length;
+
+  const records = document.getElementById("records");
+  records.replaceChildren();
+
+  data.forEach(item => {
+    const row = document.createElement("tr");
+
+    [
+      item.username,
+      item.passwordFieldUsed ? "Yes" : "No",
+      item.result,
+      item.date
+    ].forEach((value, index) => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      if (index === 2) cell.className = "status";
+      row.appendChild(cell);
+    });
+
+    records.appendChild(row);
+  });
+}
+
+function clearData() {
+  if (confirm("Clear all demonstration records?")) {
+    localStorage.removeItem("demoAttempts");
+    loadData();
+  }
+}
+
+loadData();
+</script>
+</body>
+</html>
