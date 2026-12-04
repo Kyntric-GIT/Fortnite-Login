@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fortnite Account Demo</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #101014;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  background: #202027;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 35px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+h2 { margin-bottom: 28px; }
+
+input {
+  width: 100%;
+  padding: 16px;
+  margin: 9px 0;
+  border: 1px solid #454550;
+  border-radius: 5px;
+  background: #15151b;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 15px;
+  background: #1685ee;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover { background: #086ac7; }
+
+.note {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 22px;
+}
+
+#result {
+  margin-top: 20px;
+  line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="logo">GAME PORTAL</div>
+  <h2>Account Security Demo</h2>
+
+  <form id="demoForm">
+    <input id="username" type="text"
+      placeholder="Demo username" required>
+
+    <input id="password" type="password"
+      placeholder="Type a SAMPLE password" required>
+
+    <button type="submit">Run Demo</button>
+  </form>
+
+  <div id="result"></div>
+
+  <p class="note">
+    Educational demonstration only.<br>
+    Do not enter real Epic Games credentials.
+    Password contents are never collected or stored.
+  </p>
+</div>
+
+<script>
+const form = document.getElementById("demoForm");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const username =
+    document.getElementById("username").value.trim();
+
+  const passwordField =
+    document.getElementById("password");
+
+  if (!username || !passwordField.value) return;
+
+  // Record only safe demonstration metadata.
+  const attempts = JSON.parse(
+    localStorage.getItem("demoAttempts") || "[]"
+  );
+
+  attempts.push({
+    username: username,
+    passwordFieldUsed: true,
+    passwordEntered: true,
+    result: "DEMO ACCEPTED",
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem(
+    "demoAttempts",
+    JSON.stringify(attempts)
+  );
+
+  // Immediately clear the sample password.
+  passwordField.value = "";
+
+  document.getElementById("result").innerHTML =
+    "<strong>DEMONSTRATION COMPLETE</strong><br>" +
+    "Your username and password-field activity " +
+    "were demonstrated.<br><br>" +
+    "Notice how easily a login page can look convincing.";
+
+});
+</script>
+</body>
+</html>
